@@ -1,0 +1,65 @@
+==========================================
+Unity Generated Folders
+==========================================
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+==========================================
+Unity Cache
+==========================================
+.vs/
+.gradle/
+.consulo/
+ExportedObj/
+==========================================
+IDE / Editor
+==========================================
+.vscode/
+.idea/
+.csproj
+.sln
+.suo
+.user
+.userprefs
+.pidb
+.booproj
+.svclog
+.pdb
+.mdb
+.opendb
+.VC.db
+==========================================
+Unity Crash Reports
+==========================================
+sysinfo.txt
+crashlytics-build.properties
+==========================================
+Build Artifacts
+==========================================
+.apk
+.aab
+.app
+.unitypackage
+.appx
+.exe
+.zip
+==========================================
+OS Generated Files
+==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+==========================================
+Visual Studio
+==========================================
+.vsconfig
+.sln.docstates
+==========================================
+Logs
+==========================================
+.log 
