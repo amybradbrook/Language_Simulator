@@ -6,8 +6,10 @@
   <Project Path="Unity.XR.TestSupport.csproj" />
   <Project Path="Unity.XR.Management.csproj" />
   <Project Path="Unity.XR.Management.EditorTests.csproj" />
+  <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Unity.XR.Management.TestPackage.csproj" />
   <Project Path="Unity.XR.Management.TestPackage.Editor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator.csproj" />
+  <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj" />
 </Solution>
