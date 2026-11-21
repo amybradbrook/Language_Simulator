@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using System.Text.RegularExpressions;
 
 
 namespace TMPro.Examples
@@ -51,15 +52,30 @@ namespace TMPro.Examples
 
         private Dialogue GetDialogue(string key)
         {
-            return DialogueOptions.choices[key];
-        }
+            Debug.Log("Looking for: [" + key + "]");
 
+            if (DialogueOptions.choices.TryGetValue(key, out Dialogue option))
+            {
+                Debug.Log("Found!");
+                return option;
+            }
+
+            Debug.LogError("Dictionary does not contain key: [" + key + "]");
+
+            foreach (string k in DialogueOptions.choices.Keys)
+            {
+                Debug.Log("Available key: [" + k + "]");
+            }
+
+            return null;
+        }
         private void SetChoice(string text, int button)
         {
             Button buttonToEdit = options[button];
             TMP_Text tmp = buttonToEdit.GetComponentInChildren<TMP_Text>();
 
             tmp.SetText(text);
+            tmp.ForceMeshUpdate();
             buttonToEdit.gameObject.SetActive(true);
 
             //Get height
@@ -78,9 +94,11 @@ namespace TMPro.Examples
 
         private void OnChoiceSelected(int index)
         {
+            Debug.Log("Clicked button " + index);
             Button selectedButton = options[index];
             string selectedText = selectedButton.GetComponentInChildren<TMP_Text>().text;
-
+            selectedText = Regex.Replace(selectedText, "<.*?>", "");
+            Debug.Log(selectedText);
             if (selectedText.Equals("Pequeña") ||
                     selectedText.Equals("Medio") ||
                     selectedText.Equals("Grande"))
@@ -89,23 +107,27 @@ namespace TMPro.Examples
                 ChoseDrink = true;
                 if (ChoseFood)
                 {
+                    Debug.Log("Done");
                     RenderChoice("Both");
                     //go to end text
                 } else
                 {
+                    Debug.Log("Drink,NoFood");
                     RenderChoice("Drink,NoFood");
                     //go to food text
                 }
             } else if (selectedText.Equals("Napolitana de chocolate, por favor") ||
-                selectedText.Equals("Cruasán, por favor.") ||
-                selectedText.Equals("Magdalena, por favor."))
+                selectedText.Equals("Cruasán, por favor") ||
+                selectedText.Equals("Magdalena, por favor"))
             {
                 ChoseFood = true;
                 if (ChoseDrink)
                 {
+                    Debug.Log("both");
                     RenderChoice("Both");
                 } else
                 {
+                    Debug.Log("food, no drink");
                     RenderChoice("Food,NoDrink");
                 }
             } else if (selectedText.Equals("¡Gracias! ¡Buenos días!"))
@@ -119,7 +141,9 @@ namespace TMPro.Examples
 
         private void RenderChoice(string key)
         {
+            Debug.Log("Made it to render");
             Dialogue dialogue = GetDialogue(key);
+            Debug.Log("Rendered " + dialogue.Text);
             text.SetText(dialogue.Text);
             int i;
             for (i = 0; i < dialogue.Choices.Count; i++)
