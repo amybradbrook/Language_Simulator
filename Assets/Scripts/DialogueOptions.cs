@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEngine;
 public class Dialogue
 {
     public string Text { get; set; }
@@ -12,6 +11,13 @@ public class Choice
 }
 public class DialogueOptions
 {
+    public static Dialogue Initial = new()
+    {
+        Text = " <link=\"hola\">¡Hola!</link> Welcome to our café! Let me know when you're ready to order. In the meantime, feel free to explore! Hover over any object to discover its Spanish translation, or click on the menu to see what we have to offer. Hovering over the menu text will show you the English translations.",
+        Choices = new List<Choice>{
+            new() { ChoiceText = "<link=\"estoy\">Estoy</link> <link=\"listo\">listo</link> <link=\"para pedir\">para pedir</link>" }
+        }
+    };
     public static Dialogue StarterText = new()
     {
         Text = "<link=\"hola\">¡Hola!</link> <link=\"en qué\">¿En qué</link> <link=\"puedo\">puedo</link> <link=\"ayudarte\">ayudarte</link> <link=\"hoy\">hoy?</link>",
@@ -19,7 +25,7 @@ public class DialogueOptions
                 {
                     new() {ChoiceText="<link=\"hola\">¡Hola!</link> <link=\"me das\">¿Me das</link> un <link=\"cafe\">café?</link>"},
                     new() {ChoiceText="<link=\"hola\">¡Hola!</link> <link=\"me das\">¿Me das</link> un <link=\"te\">té?</link>"},
-                    new() {ChoiceText="<link=\"hola\">¡Hola!</link> <link=\"gustaria\">Me gustaría</link> <link=\"comer\">comer</link> <link=\"algo\">algo</link>"}
+                    new() {ChoiceText="<link=\"hola\">¡Hola!</link> <link=\"me gustaria\">Me gustaría</link> <link=\"comer\">comer</link> <link=\"algo\">algo</link>"}
                 }
     };
 
@@ -96,7 +102,9 @@ public class DialogueOptions
 
     public static Dictionary<string, Dialogue> choices = new()
     {
-        [""] = StarterText,
+        [""] = Initial,
+
+        ["Estoy listo para pedir"] = StarterText,
         
         ["¡Hola! ¿Me das un café?"] = UserWantsCoffee,
         ["¡Hola! ¿Me das un té?"] = DrinkTemperature,
@@ -113,6 +121,9 @@ public class DialogueOptions
 
         ["Drink,NoFood"] = Food,
         ["Food,NoDrink"] = DrinkOptions,
+
+        ["¿Me das un café?"] = UserWantsCoffee,
+        ["¿Me das un té?"] = DrinkTemperature,
 
         ["Both"] = Payment,
 

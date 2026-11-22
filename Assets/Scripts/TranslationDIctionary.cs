@@ -14,7 +14,7 @@ public class TranslationDIctionary
             {"me das", "give me" },
             {"cafe", "coffee" },
             {"te", "tea" },
-            {"gustaria", "to like" },
+            {"me gustaria", "I would like" },
             {"comer", "to eat" },
             {"algo", "something" },
             {"claro que sí", "Of course"},
@@ -44,7 +44,10 @@ public class TranslationDIctionary
             {"en efectivo", "in cash"},
             {"tarjeta", "card" },
             {"gracias", "thank you" },
-            {"buenos dias", "good day" }
+            {"buenos dias", "good day" },
+            {"estoy", "I am" },
+            {"listo", "ready" },
+            {"para pedir", "to order" }
 
         };
 }

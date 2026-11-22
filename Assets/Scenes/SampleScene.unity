@@ -854,6 +854,7 @@ MonoBehaviour:
   option4: {fileID: 0}
   option5: {fileID: 0}
   text: {fileID: 2134094505}
+  background: {fileID: 0}
 --- !u!114 &53836170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2330,6 +2331,7 @@ MonoBehaviour:
   option4: {fileID: 444337271}
   option5: {fileID: 989949205}
   text: {fileID: 878171614}
+  background: {fileID: 1436223011}
 --- !u!114 &389391717
 MonoBehaviour:
   m_ObjectHideFlags: 0

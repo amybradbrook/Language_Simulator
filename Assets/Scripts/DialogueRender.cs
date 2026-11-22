@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 using UnityEngine.UI;
 using System.Text.RegularExpressions;
 
@@ -15,6 +14,7 @@ namespace TMPro.Examples
         [SerializeField] private Button option4;
         [SerializeField] private Button option5;
         [SerializeField] private TextMeshProUGUI text;
+        [SerializeField] private Image background;
 
         private bool ChoseDrink;
         private bool ChoseFood;
@@ -33,8 +33,6 @@ namespace TMPro.Examples
             {
                 option1, option2, option3, option4, option5
             };
-            ChoseDrink = false;
-            ChoseFood = false;
         }
 
         public void Start()
@@ -44,30 +42,16 @@ namespace TMPro.Examples
 
         public void InitialRender()
         {
-
-
+            background.color = new Color(255, 255,255);
+            ChoseDrink = false;
+            ChoseFood = false;
             RenderChoice("");
 
         }
 
         private Dialogue GetDialogue(string key)
         {
-            Debug.Log("Looking for: [" + key + "]");
-
-            if (DialogueOptions.choices.TryGetValue(key, out Dialogue option))
-            {
-                Debug.Log("Found!");
-                return option;
-            }
-
-            Debug.LogError("Dictionary does not contain key: [" + key + "]");
-
-            foreach (string k in DialogueOptions.choices.Keys)
-            {
-                Debug.Log("Available key: [" + k + "]");
-            }
-
-            return null;
+            return DialogueOptions.choices[key];
         }
         private void SetChoice(string text, int button)
         {
@@ -94,11 +78,9 @@ namespace TMPro.Examples
 
         private void OnChoiceSelected(int index)
         {
-            Debug.Log("Clicked button " + index);
             Button selectedButton = options[index];
             string selectedText = selectedButton.GetComponentInChildren<TMP_Text>().text;
             selectedText = Regex.Replace(selectedText, "<.*?>", "");
-            Debug.Log(selectedText);
             if (selectedText.Equals("Pequeña") ||
                     selectedText.Equals("Medio") ||
                     selectedText.Equals("Grande"))
@@ -107,33 +89,37 @@ namespace TMPro.Examples
                 ChoseDrink = true;
                 if (ChoseFood)
                 {
-                    Debug.Log("Done");
                     RenderChoice("Both");
                     //go to end text
-                } else
+                }
+                else
                 {
-                    Debug.Log("Drink,NoFood");
                     RenderChoice("Drink,NoFood");
                     //go to food text
                 }
-            } else if (selectedText.Equals("Napolitana de chocolate, por favor") ||
+            }
+            else if (selectedText.Equals("Napolitana de chocolate, por favor") ||
                 selectedText.Equals("Cruasán, por favor") ||
                 selectedText.Equals("Magdalena, por favor"))
             {
                 ChoseFood = true;
                 if (ChoseDrink)
                 {
-                    Debug.Log("both");
                     RenderChoice("Both");
-                } else
+                }
+                else
                 {
-                    Debug.Log("food, no drink");
                     RenderChoice("Food,NoDrink");
                 }
-            } else if (selectedText.Equals("¡Gracias! ¡Buenos días!"))
+            }
+            else if (selectedText.Equals("Con tarjeta") || selectedText.Equals("En efectivo"))
             {
                 TriggerWin();
-            } else
+            }
+            else if (selectedText.Equals("Play again")) {
+                ResetGame();
+            }
+            else
             {
                 RenderChoice(selectedText);
             }
@@ -141,9 +127,7 @@ namespace TMPro.Examples
 
         private void RenderChoice(string key)
         {
-            Debug.Log("Made it to render");
             Dialogue dialogue = GetDialogue(key);
-            Debug.Log("Rendered " + dialogue.Text);
             text.SetText(dialogue.Text);
             int i;
             for (i = 0; i < dialogue.Choices.Count; i++)
@@ -159,6 +143,18 @@ namespace TMPro.Examples
 
         private void TriggerWin()
         {
+            text.SetText("Congratulations! You've successfully ordered a drink and food in Spanish. Want to try again?");
+            background.color = Color.lightGreen;
+            SetChoice("Play again", 0);
+            for (int i =1; i<5; i++)
+            {
+                SetInvisible(i);
+            }
+        }
+
+        private void ResetGame()
+        {
+            InitialRender();
 
         }
 
