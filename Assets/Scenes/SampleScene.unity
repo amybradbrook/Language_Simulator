@@ -2434,7 +2434,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 55.9}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &272655989
@@ -3706,6 +3706,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b764c9f1d73c108479ca5cacd143576d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HoverableDialogueText
+  allowHovers: 1
   transformVals: {fileID: 53836173}
   popupText: {fileID: 2134094505}
 --- !u!1 &451722469
@@ -7072,7 +7073,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 56.9}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &763466120
@@ -8391,6 +8392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b764c9f1d73c108479ca5cacd143576d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HoverableDialogueText
+  allowHovers: 1
   transformVals: {fileID: 53836173}
   popupText: {fileID: 2134094505}
 --- !u!1 &911755205
@@ -8857,6 +8859,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b764c9f1d73c108479ca5cacd143576d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HoverableDialogueText
+  allowHovers: 1
   transformVals: {fileID: 53836173}
   popupText: {fileID: 2134094505}
 --- !u!1001 &997244212
@@ -11859,6 +11862,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b764c9f1d73c108479ca5cacd143576d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HoverableDialogueText
+  allowHovers: 1
   transformVals: {fileID: 53836173}
   popupText: {fileID: 2134094505}
 --- !u!1001 &1308083784
@@ -13575,6 +13579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b764c9f1d73c108479ca5cacd143576d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HoverableDialogueText
+  allowHovers: 1
   transformVals: {fileID: 53836173}
   popupText: {fileID: 2134094505}
 --- !u!1 &1424265460
@@ -18514,6 +18519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b764c9f1d73c108479ca5cacd143576d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HoverableDialogueText
+  allowHovers: 1
   transformVals: {fileID: 53836173}
   popupText: {fileID: 2134094505}
 --- !u!1001 &2019470532
@@ -18816,6 +18822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b764c9f1d73c108479ca5cacd143576d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HoverableDialogueText
+  allowHovers: 1
   transformVals: {fileID: 0}
   popupText: {fileID: 0}
 --- !u!222 &2134094507

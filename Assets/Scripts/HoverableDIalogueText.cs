@@ -2,7 +2,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using TMPro;
-using System;
 
 namespace Assets.Scripts
 {
@@ -11,6 +10,7 @@ namespace Assets.Scripts
         IPointerExitHandler,
         IPointerMoveHandler
     {
+        public bool allowHovers = true;
         private TextMeshProUGUI dialogueText;
         [SerializeField] RectTransform transformVals;
         [SerializeField] private TextMeshProUGUI popupText;
@@ -27,6 +27,15 @@ namespace Assets.Scripts
             dialogueText.ForceMeshUpdate();
         }
 
+        public void SetHoverEnabled(bool isEnabled)
+        {
+            allowHovers = isEnabled;
+            if (!allowHovers && transformVals != null)
+            {
+                transformVals.gameObject.SetActive(false);
+            }
+        }
+
         public void OnPointerEnter(PointerEventData eventData)
         {
             CheckHoveredWord(eventData);
@@ -39,6 +48,11 @@ namespace Assets.Scripts
 
         private void CheckHoveredWord(PointerEventData eventData)
         {
+            if (!allowHovers)
+            {
+                transformVals.gameObject.SetActive(false);
+                return;
+            }
             Camera camera = eventData.enterEventCamera
                 ?? dialogueText.canvas.worldCamera;
 

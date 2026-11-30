@@ -11,6 +11,15 @@ public class Choice
 }
 public class DialogueOptions
 {
+    public static Dialogue Start = new()
+    {
+        Text = "Welcome to Language Simulator! In this game, you will get a chance to practice ordering food in Spanish. Select a difficulty to get started. Easy allows you to see translations of the dialogue, whereas Hard removes these options.",
+        Choices = new List<Choice>()
+        {
+            new() {ChoiceText="Easy"},
+            new() {ChoiceText="Hard"}
+        }
+    };
     public static Dialogue Initial = new()
     {
         Text = " <link=\"hola\">¡Hola!</link> Welcome to our café! Let me know when you're ready to order. In the meantime, feel free to explore! Hover over any object to discover its Spanish translation, or click on the menu to see what we have to offer. Hovering over the menu text will show you the English translations.",
@@ -102,6 +111,7 @@ public class DialogueOptions
 
     public static Dictionary<string, Dialogue> choices = new()
     {
+        ["Start"] = Start,
         [""] = Initial,
 
         ["Estoy listo para pedir"] = StarterText,

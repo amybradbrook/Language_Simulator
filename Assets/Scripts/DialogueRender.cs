@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Text.RegularExpressions;
+using Assets.Scripts;
 
 
 namespace TMPro.Examples
@@ -19,6 +20,9 @@ namespace TMPro.Examples
         private bool ChoseDrink;
         private bool ChoseFood;
 
+        private bool displayHovers;
+        private HoverableDialogueText[] hoverableTexts;
+
         private Button[] options;
 
         private void Awake()
@@ -33,6 +37,8 @@ namespace TMPro.Examples
             {
                 option1, option2, option3, option4, option5
             };
+
+            hoverableTexts = GetComponentsInChildren<HoverableDialogueText>(true);
         }
 
         public void Start()
@@ -45,8 +51,18 @@ namespace TMPro.Examples
             background.color = new Color(255, 255,255);
             ChoseDrink = false;
             ChoseFood = false;
-            RenderChoice("");
+            RenderChoice("Start");
+            SetDisplayHovers(false);
 
+        }
+
+        private void SetDisplayHovers(bool enabled)
+        {
+            displayHovers = enabled;
+            foreach (HoverableDialogueText hoverable in hoverableTexts)
+            {
+                hoverable.SetHoverEnabled(displayHovers);
+            }
         }
 
         private Dialogue GetDialogue(string key)
@@ -81,7 +97,18 @@ namespace TMPro.Examples
             Button selectedButton = options[index];
             string selectedText = selectedButton.GetComponentInChildren<TMP_Text>().text;
             selectedText = Regex.Replace(selectedText, "<.*?>", "");
-            if (selectedText.Equals("Pequeña") ||
+            if (selectedText.Equals("Easy") || selectedText.Equals("Hard"))
+            {
+                if (selectedText.Equals("Easy"))
+                {
+                    SetDisplayHovers(true);
+                } else
+                {
+                    SetDisplayHovers(false);
+                }
+                RenderChoice("");
+            }
+            else if (selectedText.Equals("Pequeña") ||
                     selectedText.Equals("Medio") ||
                     selectedText.Equals("Grande"))
             {
@@ -116,7 +143,8 @@ namespace TMPro.Examples
             {
                 TriggerWin();
             }
-            else if (selectedText.Equals("Play again")) {
+            else if (selectedText.Equals("Play again"))
+            {
                 ResetGame();
             }
             else
